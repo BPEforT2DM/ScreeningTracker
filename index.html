@@ -1130,6 +1130,119 @@
             margin-top: 8px;
         }
 
+        /* Daily Date Picker & Calendar Popover */
+        .daily-picker-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .daily-date-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 155px;
+            cursor: pointer;
+            text-align: left;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #1d1d1f;
+        }
+
+        .daily-calendar-popover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10050;
+            width: min(280px, calc(100vw - 24px));
+            max-height: calc(100vh - 24px);
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        }
+
+        .daily-cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1d1d1f;
+        }
+
+        .daily-cal-nav {
+            background: rgba(0, 113, 227, 0.1);
+            color: #0071e3;
+            border: none;
+            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .daily-cal-nav:hover {
+            background: rgba(0, 113, 227, 0.2);
+        }
+
+        .daily-cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            text-align: center;
+        }
+
+        .daily-cal-dow {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #6e6e73;
+            padding: 4px 0;
+        }
+
+        .daily-cal-day {
+            border: 1px solid transparent;
+            background: transparent;
+            border-radius: 8px;
+            padding: 6px 0;
+            font-size: 0.82rem;
+            font-family: inherit;
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .daily-cal-day:hover {
+            background: rgba(0, 113, 227, 0.1);
+        }
+
+        .daily-cal-day.has-record {
+            background: rgba(34, 197, 94, 0.22);
+            border-color: rgba(34, 197, 94, 0.55);
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .daily-cal-day.selected {
+            box-shadow: 0 0 0 2px #0071e3;
+            font-weight: 700;
+        }
+
+        .daily-cal-day.selected:not(.has-record) {
+            background: rgba(0, 113, 227, 0.14);
+            color: #005bb5;
+        }
+
         /* Action Buttons Group for Table Actions */
         .action-btn-group {
             display: inline-flex;
@@ -2217,10 +2330,18 @@
 
                 <div class="table-container" style="margin-top: 10px;">
                     <h3 style="margin: 0 0 12px 4px; font-size: 1.1rem; font-weight: 600;" data-i18n="live_entries">
-                        Rekod Bulanan</h3>
+                        Rekod Harian</h3>
                     <div class="month-filter-container">
                         <label style="font-size: 0.9rem; font-weight: 500;" data-i18n="filter_label">Tapis:</label>
-                        <input type="month" id="kk-month-filter" class="form-control">
+                        <div class="daily-picker-wrap">
+                            <input type="hidden" id="kk-date-filter">
+                            <button type="button" id="kk-date-btn" class="form-control daily-date-btn"
+                                onclick="toggleDailyCalendar('kk', event)">
+                                <span id="kk-date-label">--/--/----</span>
+                                <span aria-hidden="true">📅</span>
+                            </button>
+                            <div id="kk-calendar-popover" class="daily-calendar-popover hidden"></div>
+                        </div>
                         <button class="btn btn-small" onclick="exportExcelKK()" data-i18n="btn_export">Eksport Excel
                             Bulanan (.xlsx)</button>
                     </div>
@@ -2340,10 +2461,18 @@
 
                 <div class="table-container" style="margin-top: 10px;">
                     <h3 style="margin: 0 0 12px 4px; font-size: 1.1rem; font-weight: 600;" data-i18n="live_entries">
-                        Rekod Bulanan</h3>
+                        Rekod Harian</h3>
                     <div class="month-filter-container">
                         <label style="font-size: 0.9rem; font-weight: 500;" data-i18n="filter_label">Tapis:</label>
-                        <input type="month" id="kp-month-filter" class="form-control">
+                        <div class="daily-picker-wrap">
+                            <input type="hidden" id="kp-date-filter">
+                            <button type="button" id="kp-date-btn" class="form-control daily-date-btn"
+                                onclick="toggleDailyCalendar('kp', event)">
+                                <span id="kp-date-label">--/--/----</span>
+                                <span aria-hidden="true">📅</span>
+                            </button>
+                            <div id="kp-calendar-popover" class="daily-calendar-popover hidden"></div>
+                        </div>
                         <button class="btn btn-small" onclick="exportExcelKP()" data-i18n="btn_export">Eksport Excel
                             Bulanan (.xlsx)</button>
                     </div>
@@ -2467,12 +2596,188 @@
         }
         const db = firebase.database();
 
-        // Default to current month for filters
-        const currentMonth = new Date().toISOString().slice(0, 7);
-        document.getElementById('kk-month-filter').value = currentMonth;
-        document.getElementById('kp-month-filter').value = currentMonth;
-        document.getElementById('f-tarikh').value = new Date().toISOString().split('T')[0];
-        document.getElementById('kk-tarikh').value = new Date().toISOString().split('T')[0];
+        // Default to today's date in Malaysian local time (GMT+8)
+        function getMalaysiaToday() {
+            const now = new Date();
+            const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const myDate = new Date(utcMs + (8 * 3600000));
+            const y = myDate.getUTCFullYear();
+            const m = String(myDate.getUTCMonth() + 1).padStart(2, '0');
+            const d = String(myDate.getUTCDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatDisplayDate(isoDate) {
+            if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '--/--/----';
+            const [y, m, d] = isoDate.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        const todayMY = getMalaysiaToday();
+        document.getElementById('kk-date-filter').value = todayMY;
+        document.getElementById('kk-date-label').textContent = formatDisplayDate(todayMY);
+        document.getElementById('kp-date-filter').value = todayMY;
+        document.getElementById('kp-date-label').textContent = formatDisplayDate(todayMY);
+        document.getElementById('f-tarikh').value = todayMY;
+        document.getElementById('kk-tarikh').value = todayMY;
+
+        const dailyCalState = {
+            kk: { year: Number(todayMY.slice(0, 4)), month: Number(todayMY.slice(5, 7)) - 1 },
+            kp: { year: Number(todayMY.slice(0, 4)), month: Number(todayMY.slice(5, 7)) - 1 }
+        };
+
+        function getHighlightedDatesForModule(moduleType) {
+            const set = new Set();
+            if (moduleType === 'kk') {
+                (kkData || []).forEach(p => {
+                    if (p.tarikh && p.rujukan === 'Dirujuk') set.add(p.tarikh);
+                });
+            } else {
+                (kpData || []).forEach(p => {
+                    if (p.tarikh && p.saringan) set.add(p.tarikh);
+                });
+            }
+            return set;
+        }
+
+        function renderDailyCalendar(moduleType) {
+            const popover = document.getElementById(moduleType + '-calendar-popover');
+            if (!popover) return;
+            const state = dailyCalState[moduleType];
+            const year = state.year;
+            const month = state.month;
+            const selectedDate = document.getElementById(moduleType + '-date-filter').value;
+            const highlighted = getHighlightedDatesForModule(moduleType);
+
+            const monthNames = currentLang === 'bm'
+                ? ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember']
+                : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const dowNames = currentLang === 'bm'
+                ? ['Ah', 'Is', 'Se', 'Ra', 'Kh', 'Ju', 'Sa']
+                : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            let html = `
+                <div class="daily-cal-header">
+                    <button type="button" class="daily-cal-nav" onclick="shiftDailyCalMonth('${moduleType}', -1, event)" aria-label="Previous month">&lsaquo;</button>
+                    <span>${monthNames[month]} ${year}</span>
+                    <button type="button" class="daily-cal-nav" onclick="shiftDailyCalMonth('${moduleType}', 1, event)" aria-label="Next month">&rsaquo;</button>
+                </div>
+                <div class="daily-cal-grid">
+                    ${dowNames.map(d => `<div class="daily-cal-dow">${d}</div>`).join('')}
+            `;
+
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div></div>';
+            }
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const cls = ['daily-cal-day'];
+                if (highlighted.has(iso)) cls.push('has-record');
+                if (iso === selectedDate) cls.push('selected');
+                html += `<button type="button" class="${cls.join(' ')}" onclick="selectDailyDate('${moduleType}', '${iso}', event)">${day}</button>`;
+            }
+            html += '</div>';
+            popover.innerHTML = html;
+        }
+
+        function positionDailyCalendar(moduleType) {
+            const pop = document.getElementById(moduleType + '-calendar-popover');
+            const btn = document.getElementById(moduleType + '-date-btn');
+            if (!pop || !btn || pop.classList.contains('hidden')) return;
+
+            const rect = btn.getBoundingClientRect();
+            const popW = pop.offsetWidth;
+            const popH = pop.offsetHeight;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const pad = 12;
+
+            let left = rect.left;
+            if (left + popW > vw - pad) left = vw - popW - pad;
+            if (left < pad) left = pad;
+
+            let top = rect.bottom + 6;
+            if (top + popH > vh - pad) {
+                if (rect.top - popH - 6 >= pad) {
+                    top = rect.top - popH - 6;
+                } else {
+                    top = Math.max(pad, vh - popH - pad);
+                }
+            }
+
+            pop.style.left = left + 'px';
+            pop.style.top = top + 'px';
+            pop.style.bottom = 'auto';
+        }
+
+        function toggleDailyCalendar(moduleType, e) {
+            if (e) e.stopPropagation();
+            const other = moduleType === 'kk' ? 'kp' : 'kk';
+            const otherPop = document.getElementById(other + '-calendar-popover');
+            if (otherPop) otherPop.classList.add('hidden');
+
+            const pop = document.getElementById(moduleType + '-calendar-popover');
+            if (!pop) return;
+            if (pop.parentElement !== document.body) {
+                document.body.appendChild(pop);
+            }
+            const willOpen = pop.classList.contains('hidden');
+            if (willOpen) {
+                const curVal = document.getElementById(moduleType + '-date-filter').value;
+                if (curVal && /^\d{4}-\d{2}-\d{2}$/.test(curVal)) {
+                    dailyCalState[moduleType].year = Number(curVal.slice(0, 4));
+                    dailyCalState[moduleType].month = Number(curVal.slice(5, 7)) - 1;
+                }
+                renderDailyCalendar(moduleType);
+                pop.classList.remove('hidden');
+                positionDailyCalendar(moduleType);
+            } else {
+                pop.classList.add('hidden');
+            }
+        }
+
+        function shiftDailyCalMonth(moduleType, delta, e) {
+            if (e) e.stopPropagation();
+            const state = dailyCalState[moduleType];
+            state.month += delta;
+            if (state.month < 0) { state.month = 11; state.year -= 1; }
+            if (state.month > 11) { state.month = 0; state.year += 1; }
+            renderDailyCalendar(moduleType);
+            positionDailyCalendar(moduleType);
+        }
+
+        function selectDailyDate(moduleType, isoDate, e) {
+            if (e) e.stopPropagation();
+            document.getElementById(moduleType + '-date-filter').value = isoDate;
+            document.getElementById(moduleType + '-date-label').textContent = formatDisplayDate(isoDate);
+            const pop = document.getElementById(moduleType + '-calendar-popover');
+            if (pop) pop.classList.add('hidden');
+            const clinicId = document.getElementById(moduleType + '-select').value;
+            if (clinicId) {
+                if (moduleType === 'kk') renderKK(clinicId);
+                else renderKP(clinicId);
+            }
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.daily-picker-wrap') && !e.target.closest('.daily-calendar-popover')) {
+                const kkPop = document.getElementById('kk-calendar-popover');
+                const kpPop = document.getElementById('kp-calendar-popover');
+                if (kkPop) kkPop.classList.add('hidden');
+                if (kpPop) kpPop.classList.add('hidden');
+            }
+        });
+        window.addEventListener('resize', function () {
+            positionDailyCalendar('kk');
+            positionDailyCalendar('kp');
+        });
+        window.addEventListener('scroll', function () {
+            positionDailyCalendar('kk');
+            positionDailyCalendar('kp');
+        }, true);
 
         // Central State variables for real-time Firebase nodes
         let currentKkClinic = '';
@@ -2558,6 +2863,8 @@
                 }));
                 kkData.sort(compareByVisitDate);
                 renderKK(clinicId);
+                const kkPop = document.getElementById('kk-calendar-popover');
+                if (kkPop && !kkPop.classList.contains('hidden')) renderDailyCalendar('kk');
             });
         }
 
@@ -2565,11 +2872,11 @@
             const tbody = document.getElementById('kk-tbody');
             tbody.innerHTML = '';
 
-            const filterMonth = document.getElementById('kk-month-filter').value;
+            const filterDate = document.getElementById('kk-date-filter').value;
             let patients = (kkData || []).slice().sort(compareByVisitDate);
 
-            if (filterMonth) {
-                patients = patients.filter(p => p.tarikh && p.tarikh.startsWith(filterMonth));
+            if (filterDate) {
+                patients = patients.filter(p => p.tarikh === filterDate);
             }
 
             if (patients.length === 0) {
@@ -2628,11 +2935,6 @@
             } else {
                 content.classList.add('hidden');
             }
-        });
-
-        document.getElementById('kk-month-filter').addEventListener('change', () => {
-            const clinicId = document.getElementById('kk-select').value;
-            if (clinicId) renderKK(clinicId);
         });
 
         document.getElementById('kk-screening-form').addEventListener('submit', function (e) {
@@ -2720,7 +3022,7 @@
             const clinicId = document.getElementById('kk-select').value;
             if (!clinicId) return;
             const clinicName = document.getElementById('kk-select').options[document.getElementById('kk-select').selectedIndex].text;
-            const filterMonth = document.getElementById('kk-month-filter').value;
+            const filterMonth = (document.getElementById('kk-date-filter').value || '').slice(0, 7);
 
             let patients = (kkData || []).slice().sort(compareByVisitDate);
 
@@ -2766,6 +3068,8 @@
                 }));
                 kpData.sort(compareByVisitDate);
                 renderKP(clinicId);
+                const kpPop = document.getElementById('kp-calendar-popover');
+                if (kpPop && !kpPop.classList.contains('hidden')) renderDailyCalendar('kp');
             });
         }
 
@@ -2781,11 +3085,11 @@
             const tbody = document.getElementById('kp-tbody');
             tbody.innerHTML = '';
 
-            const filterMonth = document.getElementById('kp-month-filter').value;
+            const filterDate = document.getElementById('kp-date-filter').value;
             let patients = (kpData || []).slice().sort(compareByVisitDate);
 
-            if (filterMonth) {
-                patients = patients.filter(p => p.tarikh && p.tarikh.startsWith(filterMonth));
+            if (filterDate) {
+                patients = patients.filter(p => p.tarikh === filterDate);
             }
 
             if (patients.length === 0) {
@@ -2831,11 +3135,6 @@
             } else {
                 content.classList.add('hidden');
             }
-        });
-
-        document.getElementById('kp-month-filter').addEventListener('change', () => {
-            const clinicId = document.getElementById('kp-select').value;
-            if (clinicId) renderKP(clinicId);
         });
 
         // Form Submit KP
@@ -2909,7 +3208,7 @@
             const clinicId = document.getElementById('kp-select').value;
             if (!clinicId) return;
             const clinicName = document.getElementById('kp-select').options[document.getElementById('kp-select').selectedIndex].text;
-            const filterMonth = document.getElementById('kp-month-filter').value;
+            const filterMonth = (document.getElementById('kp-date-filter').value || '').slice(0, 7);
 
             let patients = (kpData || []).slice().sort(compareByVisitDate);
 
@@ -3685,7 +3984,7 @@
                 btn_export: 'Eksport Excel Bulanan (.xlsx)',
                 btn_download: 'Muat Turun',
                 // Table headings
-                live_entries: 'Rekod Bulanan',
+                live_entries: 'Rekod Harian',
                 filter_label: 'Tapis:',
                 th_no: 'Bil.',
                 th_date: 'Tarikh',
@@ -3792,7 +4091,7 @@
                 btn_submit: 'Submit Record',
                 btn_export: 'Export Monthly Excel (.xlsx)',
                 btn_download: 'Download',
-                live_entries: 'Monthly Record',
+                live_entries: 'Daily Record',
                 filter_label: 'Filter:',
                 th_no: 'No.',
                 th_date: 'Date',
