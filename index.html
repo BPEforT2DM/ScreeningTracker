@@ -2227,6 +2227,7 @@
                     <table class="data-table">
                         <thead>
                             <tr>
+                                <th data-i18n="th_no" style="text-align: center; width: 1%; white-space: nowrap;">Bil.</th>
                                 <th data-i18n="th_date">Tarikh</th>
                                 <th data-i18n="th_name">Nama Pesakit</th>
                                 <th data-i18n="th_ic">No. IC</th>
@@ -2349,6 +2350,7 @@
                     <table class="data-table">
                         <thead>
                             <tr>
+                                <th data-i18n="th_no" style="text-align: center; width: 1%; white-space: nowrap;">Bil.</th>
                                 <th data-i18n="th_date">Tarikh</th>
                                 <th data-i18n="th_name">Nama Pesakit</th>
                                 <th data-i18n="th_ic">No. IC</th>
@@ -2571,12 +2573,13 @@
             }
 
             if (patients.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888;">${t('empty_table')}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#888;">${t('empty_table')}</td></tr>`;
                 return;
             }
 
-            patients.forEach(patient => {
+            patients.forEach((patient, index) => {
                 const statusClass = patient.rujukan === 'Dirujuk' ? 'referred' : 'pending';
+                const statusLabel = patient.rujukan === 'Dirujuk' ? t('opt_dirujuk') : (patient.rujukan === 'Enggan' ? t('opt_enggan') : patient.rujukan);
                 const isCalled = !!patient.called;
                 const isVerified = !!patient.verified;
                 const callTitle = isCalled ? t('status_called_true') : t('status_called_false');
@@ -2588,6 +2591,7 @@
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
+                    <td style="text-align: center; width: 1%; white-space: nowrap;">${index + 1}</td>
                     <td>${patient.tarikh}</td>
                     <td style="font-weight: 500;">
                         <span class="val-desktop">${patient.nama}</span>
@@ -2597,7 +2601,7 @@
                         <span class="val-desktop">${desktopIC}</span>
                         <span class="val-mobile">${mobileIC}</span>
                     </td>
-                    <td><span class="badge ${statusClass}">${patient.rujukan}</span></td>
+                    <td><span class="badge ${statusClass}">${statusLabel}</span></td>
                     <td>
                         <div class="action-btn-group">
                             <button type="button" class="btn-toggle btn-toggle-call ${isCalled ? 'active' : ''}" data-key="${patient.firebaseId}" data-clinic="${clinicId}" data-type="called" title="${callTitle}" aria-label="${callTitle}">
@@ -2785,17 +2789,18 @@
             }
 
             if (patients.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888;">${t('empty_table')}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#888;">${t('empty_table')}</td></tr>`;
                 return;
             }
 
-            patients.forEach(patient => {
+            patients.forEach((patient, index) => {
                 const bpeBadgeClass = getBpeBadgeClass(patient.saringan);
                 const hasValidIC = patient.ic && patient.ic.toString().trim() !== '' && patient.ic !== '-' && patient.ic !== 'N/A';
                 const desktopIC = hasValidIC ? patient.ic : '-';
                 const mobileIC = hasValidIC ? formatMobileIC(patient.ic) : '-';
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
+                    <td style="text-align: center; width: 1%; white-space: nowrap;">${index + 1}</td>
                     <td>${patient.tarikh}</td>
                     <td style="font-weight: 500;">
                         <span class="val-desktop">${patient.nama}</span>
@@ -3682,6 +3687,7 @@
                 // Table headings
                 live_entries: 'Rekod Bulanan',
                 filter_label: 'Tapis:',
+                th_no: 'Bil.',
                 th_date: 'Tarikh',
                 th_name: 'Nama Pesakit',
                 th_ic: 'No. IC',
@@ -3788,6 +3794,7 @@
                 btn_download: 'Download',
                 live_entries: 'Monthly Record',
                 filter_label: 'Filter:',
+                th_no: 'No.',
                 th_date: 'Date',
                 th_name: 'Patient Name',
                 th_ic: 'IC',
