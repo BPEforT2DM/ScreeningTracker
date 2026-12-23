@@ -2189,6 +2189,10 @@
                             <input type="text" id="kk-ic" class="form-control" inputmode="numeric" pattern="\d{4}"
                                 maxlength="4" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 4);"
                                 required>
+                            <label class="no-phone-option" for="kk-no-ic">
+                                <input type="checkbox" id="kk-no-ic" onchange="toggleNoIC(this)">
+                                <span data-i18n="label_tiada_ic">Tiada No. IC</span>
+                            </label>
                         </div>
                         <div class="form-group">
                             <label>4. <span data-i18n="label_telefon">No. Telefon</span></label>
@@ -2513,6 +2517,21 @@
             }
         }
 
+        function toggleNoIC(checkbox) {
+            const icInput = document.getElementById('kk-ic');
+            if (!icInput) return;
+            if (checkbox && checkbox.checked) {
+                icInput.value = '';
+                icInput.disabled = true;
+                icInput.required = false;
+                icInput.style.opacity = '0.5';
+            } else {
+                icInput.disabled = false;
+                icInput.required = true;
+                icInput.style.opacity = '1';
+            }
+        }
+
         // --- KLINIK KESIHATAN REALTIME LISTENERS & LOGIC ---
         function listenToKK(clinicId) {
             if (currentKkClinic) {
@@ -2555,6 +2574,10 @@
                 const callTitle = isCalled ? t('status_called_true') : t('status_called_false');
                 const verifyTitle = isVerified ? t('status_verified_true') : t('status_verified_false');
 
+                const hasValidIC = patient.ic && patient.ic.toString().trim() !== '' && patient.ic !== '-' && patient.ic !== 'N/A';
+                const desktopIC = hasValidIC ? patient.ic : '-';
+                const mobileIC = hasValidIC ? formatMobileIC(patient.ic) : '-';
+
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${patient.tarikh}</td>
@@ -2563,8 +2586,8 @@
                         <span class="val-mobile">${formatMobileName(patient.nama)}</span>
                     </td>
                     <td>
-                        <span class="val-desktop">${patient.ic}</span>
-                        <span class="val-mobile">${formatMobileIC(patient.ic)}</span>
+                        <span class="val-desktop">${desktopIC}</span>
+                        <span class="val-mobile">${mobileIC}</span>
                     </td>
                     <td><span class="badge ${statusClass}">${patient.rujukan}</span></td>
                     <td>
@@ -2613,11 +2636,16 @@
                 return;
             }
 
+            const noICCheckbox = document.getElementById('kk-no-ic');
+            const hasNoIC = !!(noICCheckbox && noICCheckbox.checked);
             const icInput = document.getElementById('kk-ic');
-            const icVal = icInput.value.trim();
-            if (!/^\d{4}$/.test(icVal)) {
+            let icVal = icInput ? icInput.value.trim() : '';
+
+            if (hasNoIC) {
+                icVal = '-';
+            } else if (!/^\d{4}$/.test(icVal)) {
                 alert(t('alert_invalid_ic'));
-                icInput.focus();
+                if (icInput) icInput.focus();
                 return;
             }
 
@@ -2659,6 +2687,7 @@
                 } else {
                     const preservedDate = document.getElementById('kk-tarikh').value || formData.tarikh;
                     form.reset();
+                    toggleNoIC(document.getElementById('kk-no-ic'));
                     toggleNoPhone(document.getElementById('kk-no-telefon'));
                     document.getElementById('kk-tarikh').value = preservedDate;
                     submitBtn.textContent = t('btn_saved');
@@ -2754,6 +2783,9 @@
 
             patients.forEach(patient => {
                 const bpeBadgeClass = getBpeBadgeClass(patient.saringan);
+                const hasValidIC = patient.ic && patient.ic.toString().trim() !== '' && patient.ic !== '-' && patient.ic !== 'N/A';
+                const desktopIC = hasValidIC ? patient.ic : '-';
+                const mobileIC = hasValidIC ? formatMobileIC(patient.ic) : '-';
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${patient.tarikh}</td>
@@ -2762,8 +2794,8 @@
                         <span class="val-mobile">${formatMobileName(patient.nama)}</span>
                     </td>
                     <td>
-                        <span class="val-desktop">${patient.ic}</span>
-                        <span class="val-mobile">${formatMobileIC(patient.ic)}</span>
+                        <span class="val-desktop">${desktopIC}</span>
+                        <span class="val-mobile">${mobileIC}</span>
                     </td>
                     <td><span class="badge ${bpeBadgeClass}">${patient.saringan}</span></td>
                     <td>
@@ -2965,6 +2997,30 @@
 
         // --- EDIT RECORD MODAL ---
         let editCtx = null;
+        function toggleEditNoIC(checkbox) {
+            const icInput = document.getElementById('edit-ic');
+            if (!icInput) return;
+            if (checkbox && checkbox.checked) {
+                icInput.value = '';
+                icInput.disabled = true;
+                icInput.style.opacity = '0.5';
+            } else {
+                icInput.disabled = false;
+                icInput.style.opacity = '1';
+            }
+        }
+        function toggleEditNoPhone(checkbox) {
+            const telInput = document.getElementById('edit-telefon');
+            if (!telInput) return;
+            if (checkbox && checkbox.checked) {
+                telInput.value = '';
+                telInput.disabled = true;
+                telInput.style.opacity = '0.5';
+            } else {
+                telInput.disabled = false;
+                telInput.style.opacity = '1';
+            }
+        }
         function openEditModal(btn) {
             const moduleType = btn.getAttribute('data-module');
             const clinicId = btn.getAttribute('data-clinic');
@@ -2983,7 +3039,25 @@
                 sel.appendChild(o);
             });
             document.getElementById('edit-nama').value = rec.nama || '';
-            document.getElementById('edit-ic').value = formatMobileIC(rec.ic);
+
+            const hasNoIC = !rec.ic || rec.ic.toString().trim() === '' || rec.ic === '-' || rec.ic === 'N/A';
+            const editNoIC = document.getElementById('edit-no-ic');
+            editNoIC.checked = hasNoIC;
+            document.getElementById('edit-ic').value = hasNoIC ? '' : formatMobileIC(rec.ic);
+            toggleEditNoIC(editNoIC);
+
+            const telGroup = document.getElementById('edit-telefon-group');
+            if (moduleType === 'kk') {
+                telGroup.style.display = '';
+                const hasNoPhone = !rec.telefon || rec.telefon.toString().trim() === '' || rec.telefon === '-' || rec.telefon === 'N/A';
+                const editNoPhone = document.getElementById('edit-no-telefon');
+                editNoPhone.checked = hasNoPhone;
+                document.getElementById('edit-telefon').value = hasNoPhone ? '' : rec.telefon;
+                toggleEditNoPhone(editNoPhone);
+            } else {
+                telGroup.style.display = 'none';
+            }
+
             sel.value = moduleType === 'kk' ? (rec.rujukan || '') : (rec.saringan || '');
             document.getElementById('edit-modal').classList.add('open');
             document.getElementById('edit-nama').focus();
@@ -2995,16 +3069,37 @@
         function saveEditModal() {
             if (!editCtx) return;
             const nama = document.getElementById('edit-nama').value.trim();
-            const ic = document.getElementById('edit-ic').value.trim();
+            const noIC = document.getElementById('edit-no-ic').checked;
+            const icRaw = document.getElementById('edit-ic').value.trim();
             const status = document.getElementById('edit-status').value;
             if (!nama) { document.getElementById('edit-nama').focus(); return; }
-            if (!/^\d{4}$/.test(ic)) {
+
+            let icVal = icRaw;
+            if (noIC) {
+                icVal = '-';
+            } else if (!/^\d{4}$/.test(icVal)) {
                 alert(t('alert_invalid_ic'));
                 document.getElementById('edit-ic').focus();
                 return;
             }
+
             const { moduleType, clinicId, key } = editCtx;
-            const payload = { nama: nama, ic: ic };
+            const payload = { nama: nama, ic: icVal };
+            if (moduleType === 'kk') {
+                const noPhone = document.getElementById('edit-no-telefon').checked;
+                const telRaw = document.getElementById('edit-telefon').value.trim();
+                if (noPhone) {
+                    payload.telefon = 'N/A';
+                } else {
+                    const rawDigits = telRaw.replace(/\D/g, '');
+                    if (rawDigits.length < 9 || rawDigits.length > 11) {
+                        alert(t('alert_invalid_phone'));
+                        document.getElementById('edit-telefon').focus();
+                        return;
+                    }
+                    payload.telefon = telRaw;
+                }
+            }
             payload[moduleType === 'kk' ? 'rujukan' : 'saringan'] = status;
             const saveBtn = document.getElementById('edit-save-btn');
             saveBtn.disabled = true;
@@ -3555,6 +3650,8 @@
                 label_ic: 'No IC Pesakit (4 Digit Terakhir)',
                 label_telefon: 'No. Telefon',
                 label_tiada_telefon: 'Tiada No. Telefon',
+                label_tiada_ic: 'Tiada No. IC',
+                label_tiada_maklumat: 'Tiada Maklumat',
                 label_rujukan_kk: 'Rujukan untuk Saringan BPE',
                 label_pegawai: 'Nama Pegawai',
                 label_rn: 'No. RN',
@@ -3661,6 +3758,8 @@
                 label_ic: 'Patient IC No (Last 4 digits)',
                 label_telefon: 'Phone No.',
                 label_tiada_telefon: 'No Contact Information',
+                label_tiada_ic: 'Unavailable IC Information',
+                label_tiada_maklumat: 'Tiada Maklumat / Unavailable',
                 label_rujukan_kk: 'Referral for BPE Screening',
                 label_pegawai: 'Officer Name',
                 label_rn: 'RN No.',
@@ -3795,6 +3894,18 @@
             </div>
             <div class="form-group"><label data-i18n="edit_ic">No. IC Pesakit (4 Digit Terakhir)</label>
                 <input type="text" id="edit-ic" class="form-control" inputmode="numeric" maxlength="4">
+                <label class="no-phone-option" for="edit-no-ic">
+                    <input type="checkbox" id="edit-no-ic" onchange="toggleEditNoIC(this)">
+                    <span data-i18n="label_tiada_maklumat">Tiada Maklumat</span>
+                </label>
+            </div>
+            <div class="form-group" id="edit-telefon-group"><label data-i18n="label_telefon">No. Telefon</label>
+                <input type="tel" id="edit-telefon" class="form-control" inputmode="numeric" maxlength="12"
+                    oninput="formatPhoneInput(this)">
+                <label class="no-phone-option" for="edit-no-telefon">
+                    <input type="checkbox" id="edit-no-telefon" onchange="toggleEditNoPhone(this)">
+                    <span data-i18n="label_tiada_maklumat">Tiada Maklumat</span>
+                </label>
             </div>
             <div class="form-group"><label data-i18n="edit_status">Status / Skor BPE</label>
                 <select id="edit-status" class="form-control"></select>
