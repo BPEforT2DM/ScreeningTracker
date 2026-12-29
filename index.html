@@ -4468,9 +4468,8 @@
             }
         };
 
-        // Active language — default BM, persisted in localStorage
-        const savedLang = localStorage.getItem('bpe_lang');
-        let currentLang = (savedLang === 'en' || savedLang === 'bm') ? savedLang : 'bm';
+        // Active language — always default to BM on page load/refresh
+        let currentLang = 'bm';
 
         function t(key) {
             return (i18n[currentLang] && i18n[currentLang][key]) || key;
@@ -4511,7 +4510,6 @@
 
         function toggleLang() {
             currentLang = currentLang === 'bm' ? 'en' : 'bm';
-            localStorage.setItem('bpe_lang', currentLang);
             applyLang();
             // Re-render live tables so Padam/Delete buttons update
             const kkClinic = document.getElementById('kk-select').value;
@@ -4522,6 +4520,8 @@
 
         // --- INITIALIZATION ---
         window.addEventListener('DOMContentLoaded', () => {
+            currentLang = 'bm';
+            try { localStorage.removeItem('bpe_lang'); } catch (e) {}
             initDonutCharts();
             applyLang();
             listenToDashboard();
@@ -4529,6 +4529,17 @@
             if (kkClinic) listenToKK(kkClinic);
             const kpClinic = document.getElementById('kp-select').value;
             if (kpClinic) listenToKP(kpClinic);
+        });
+
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                currentLang = 'bm';
+                applyLang();
+                const kkClinic = document.getElementById('kk-select').value;
+                if (kkClinic) renderKK(kkClinic);
+                const kpClinic = document.getElementById('kp-select').value;
+                if (kpClinic) renderKP(kpClinic);
+            }
         });
     </script>
     <div id="edit-modal" class="edit-modal-overlay" role="dialog" aria-modal="true">
