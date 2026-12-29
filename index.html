@@ -1723,6 +1723,34 @@
                 overflow: visible;
             }
 
+            .glass-card,
+            .form-container,
+            .form-control,
+            .clinic-select,
+            .month-filter-container,
+            .daily-picker-wrap {
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+
+            .month-filter-container {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .daily-date-btn {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .table-container {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                box-sizing: border-box;
+            }
+
             /* ── Monthly Record table: compact for mobile ── */
             .data-table {
                 font-size: 0.78rem;
