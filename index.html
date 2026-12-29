@@ -1132,16 +1132,16 @@
 
         /* WhatsApp Action Button & Modal */
         .btn-whatsapp {
-            background: rgba(37, 211, 102, 0.9) !important;
-            border-color: rgba(22, 163, 74, 0.95) !important;
+            background: #25D366 !important;
+            border-color: #1fb858 !important;
             color: #ffffff !important;
             opacity: 1 !important;
-            box-shadow: 0 2px 6px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 2px 6px rgba(37, 211, 102, 0.35);
         }
 
         .btn-whatsapp:hover:not(:disabled) {
-            background: rgba(22, 163, 74, 0.95) !important;
-            box-shadow: 0 0 12px rgba(37, 211, 102, 0.6), 0 2px 7px rgba(22, 163, 74, 0.35) !important;
+            background: #20bd5a !important;
+            box-shadow: 0 0 12px rgba(37, 211, 102, 0.65), 0 2px 7px rgba(31, 184, 88, 0.4) !important;
         }
 
         .btn-whatsapp:disabled {
@@ -1155,14 +1155,132 @@
         }
 
         .wa-modal {
-            max-width: 520px;
+            max-width: 540px;
+            background: rgba(255, 255, 255, 0.84) !important;
+            backdrop-filter: blur(22px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.72) !important;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14) !important;
+        }
+
+        .wa-modal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .wa-modal-header h3 {
+            margin: 0 !important;
+            font-size: 1.15rem;
+        }
+
+        .wa-title-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(37, 211, 102, 0.3);
+        }
+
+        .wa-clinic-pills {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .wa-clinic-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 44px;
+            padding: 8px 6px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 600;
+            line-height: 1.25;
+            cursor: pointer;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            word-break: break-word;
+        }
+
+        .wa-clinic-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .wa-clinic-btn:active {
+            transform: scale(0.97);
+        }
+
+        .wa-clinic-btn[data-clinic="kb"] {
+            background: rgba(219, 234, 254, 0.72);
+            border: 1.5px solid rgba(147, 197, 253, 0.65);
+            color: #1e40af;
+        }
+
+        .wa-clinic-btn[data-clinic="kb"].active {
+            background: #DBEAFE;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.24);
+        }
+
+        .wa-clinic-btn[data-clinic="kl"] {
+            background: rgba(237, 233, 254, 0.72);
+            border: 1.5px solid rgba(196, 181, 253, 0.65);
+            color: #5b21b6;
+        }
+
+        .wa-clinic-btn[data-clinic="kl"].active {
+            background: #EDE9FE;
+            border-color: #8b5cf6;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.24);
+        }
+
+        .wa-clinic-btn[data-clinic="pc"] {
+            background: rgba(255, 237, 213, 0.75);
+            border: 1.5px solid rgba(253, 186, 116, 0.65);
+            color: #9a3412;
+        }
+
+        .wa-clinic-btn[data-clinic="pc"].active {
+            background: #FFEDD5;
+            border-color: #f97316;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.24);
+        }
+
+        .wa-contact-card {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .wa-contact-card .form-group:last-child {
+            margin-bottom: 0;
         }
 
         .wa-modal textarea.form-control {
-            min-height: 220px;
+            min-height: 210px;
             resize: vertical;
             line-height: 1.5;
             font-family: inherit;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(0, 0, 0, 0.09);
+            border-radius: 14px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
 
         .wa-contact-row {
@@ -1177,12 +1295,12 @@
         }
 
         .wa-btn-save-contact {
-            background: rgba(59, 130, 246, 0.14);
+            background: rgba(59, 130, 246, 0.12);
             color: #1d4ed8;
-            border: 1px solid rgba(59, 130, 246, 0.35);
+            border: 1px solid rgba(59, 130, 246, 0.3);
             padding: 10px 14px;
             border-radius: 12px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -1190,11 +1308,11 @@
         }
 
         .wa-btn-save-contact:hover {
-            background: rgba(59, 130, 246, 0.24);
+            background: rgba(59, 130, 246, 0.22);
         }
 
         .wa-btn-open {
-            background: linear-gradient(135deg, #25d366, #16a34a);
+            background: linear-gradient(135deg, #34d399, #22c55e);
             color: #ffffff;
             border: none;
             padding: 10px 18px;
@@ -1203,15 +1321,25 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 3px 10px rgba(34, 197, 94, 0.28);
         }
 
         .wa-btn-open:hover {
-            filter: brightness(1.05);
+            filter: brightness(1.04);
             transform: translateY(-1px);
         }
 
         @media (max-width: 600px) {
+            .wa-clinic-pills {
+                gap: 6px;
+            }
+
+            .wa-clinic-btn {
+                font-size: 0.76rem;
+                padding: 8px 4px;
+                min-height: 46px;
+            }
+
             .wa-contact-row {
                 flex-direction: column;
                 align-items: stretch;
@@ -1392,15 +1520,15 @@
 
         /* Button 2 (Completion / Verification Indicator) Active / Lit-up */
         .btn-toggle-verify.active {
-            background: rgba(34, 197, 94, 0.9) !important;
-            border-color: rgba(22, 163, 74, 0.95) !important;
+            background: #FACC15 !important;
+            border-color: #EAB308 !important;
             color: #ffffff !important;
             opacity: 1 !important;
-            box-shadow: 0 0 10px rgba(34, 197, 94, 0.5), 0 2px 5px rgba(22, 163, 74, 0.25) !important;
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.55), 0 2px 5px rgba(234, 179, 8, 0.25) !important;
         }
 
         .btn-toggle-verify.active:hover {
-            box-shadow: 0 0 14px rgba(34, 197, 94, 0.75), 0 2px 7px rgba(22, 163, 74, 0.35) !important;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.8), 0 2px 7px rgba(234, 179, 8, 0.35) !important;
         }
 
         /* Buttons */
@@ -3031,7 +3159,7 @@
                     <td>
                         <div class="action-btn-group">
                             <button type="button" class="btn-toggle btn-whatsapp" data-key="${patient.firebaseId}" data-clinic="${clinicId}" title="${waTitle}" aria-label="${waTitle}" ${hasValidPhone ? '' : 'disabled'}>
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.422 1.516.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.797 2 .953.297.156.484.219.563.344.078.125.078.734-.172 1.438z"/></svg>
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.1-1.34a9.97 9.97 0 0 0 4.94 1.3h.01c5.52 0 10.02-4.49 10.02-10.02S17.56 2 12.04 2zm0 18.27h-.01a8.29 8.29 0 0 1-4.23-1.16l-.3-.18-3.03.79.81-2.95-.2-.31a8.26 8.26 0 0 1-1.27-4.44c0-4.57 3.72-8.29 8.3-8.29 2.22 0 4.3.86 5.86 2.43a8.24 8.24 0 0 1 2.43 5.87c0 4.57-3.72 8.29-8.3 8.29zm4.55-6.21c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
                             </button>
                             <button type="button" class="btn-toggle btn-toggle-call ${isCalled ? 'active' : ''}" data-key="${patient.firebaseId}" data-clinic="${clinicId}" data-type="called" title="${callTitle}" aria-label="${callTitle}">
                                 <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -4380,25 +4508,32 @@
     </div>
     <div id="wa-modal" class="edit-modal-overlay" role="dialog" aria-modal="true">
         <div class="edit-modal wa-modal">
-            <h3 data-i18n="wa_modal_title">Hantar Mesej WhatsApp</h3>
+            <div class="wa-modal-header">
+                <span class="wa-title-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.1-1.34a9.97 9.97 0 0 0 4.94 1.3h.01c5.52 0 10.02-4.49 10.02-10.02S17.56 2 12.04 2zm0 18.27h-.01a8.29 8.29 0 0 1-4.23-1.16l-.3-.18-3.03.79.81-2.95-.2-.31a8.26 8.26 0 0 1-1.27-4.44c0-4.57 3.72-8.29 8.3-8.29 2.22 0 4.3.86 5.86 2.43a8.24 8.24 0 0 1 2.43 5.87c0 4.57-3.72 8.29-8.3 8.29zm4.55-6.21c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+                </span>
+                <h3 data-i18n="wa_modal_title">Hantar Mesej WhatsApp</h3>
+            </div>
             <div class="form-group">
                 <label data-i18n="wa_label_clinic">Klinik Kesihatan</label>
-                <select id="wa-clinic-select" class="form-control">
-                    <option value="kb">KK Kota Bharu</option>
-                    <option value="kl">KK Kok Lanas</option>
-                    <option value="pc">KK Pengkalan Chepa</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label data-i18n="wa_label_contact_name">Nama Kenalan</label>
-                <div class="wa-contact-row">
-                    <input type="text" id="wa-contact-name" class="form-control" maxlength="100">
-                    <button type="button" class="wa-btn-save-contact" id="wa-copy-contact-btn" onclick="copyWhatsAppContactName()" data-i18n="wa_btn_copy_contact">Salin Nama Kenalan</button>
+                <div id="wa-clinic-pills" class="wa-clinic-pills" role="group">
+                    <button type="button" class="wa-clinic-btn" data-clinic="kb" aria-pressed="false">KK Kota Bharu</button>
+                    <button type="button" class="wa-clinic-btn" data-clinic="kl" aria-pressed="false">KK Kok Lanas</button>
+                    <button type="button" class="wa-clinic-btn" data-clinic="pc" aria-pressed="false">KK Pengkalan Chepa</button>
                 </div>
             </div>
-            <div class="form-group">
-                <label data-i18n="wa_label_phone">No. Telefon</label>
-                <input type="text" id="wa-phone-display" class="form-control" readonly>
+            <div class="wa-contact-card">
+                <div class="form-group">
+                    <label data-i18n="wa_label_contact_name">Nama Kenalan</label>
+                    <div class="wa-contact-row">
+                        <input type="text" id="wa-contact-name" class="form-control" maxlength="100">
+                        <button type="button" class="wa-btn-save-contact" id="wa-copy-contact-btn" onclick="copyWhatsAppContactName()" data-i18n="wa_btn_copy_contact">Salin Nama Kenalan</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="wa_label_phone">No. Telefon</label>
+                    <input type="text" id="wa-phone-display" class="form-control" readonly>
+                </div>
             </div>
             <div class="form-group">
                 <label data-i18n="wa_label_message">Mesej WhatsApp</label>
@@ -4501,6 +4636,14 @@ Terima kasih atas kerjasama tuan/puan.`
             return ['BPE', titleName, icSuffix].filter(Boolean).join(' ');
         }
 
+        function setActiveWaClinicButton(clinicId) {
+            document.querySelectorAll('#wa-clinic-pills .wa-clinic-btn').forEach(btn => {
+                const isSelected = btn.dataset.clinic === clinicId;
+                btn.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            });
+        }
+
         function openWhatsAppModal(patient, clinicId) {
             const formattedPhone = formatMalaysianPhone(patient.telefon);
             if (!isValidMalaysianPhone(patient.telefon)) return;
@@ -4513,7 +4656,7 @@ Terima kasih atas kerjasama tuan/puan.`
             };
             waCurrentClinic = WA_TEMPLATES[clinicId] ? clinicId : 'kb';
 
-            document.getElementById('wa-clinic-select').value = waCurrentClinic;
+            setActiveWaClinicButton(waCurrentClinic);
             document.getElementById('wa-contact-name').value = generateBpeContactName(patient.nama, patient.ic);
             document.getElementById('wa-phone-display').value = '+' + formattedPhone;
             document.getElementById('wa-message-text').value = waEditedMessages[waCurrentClinic];
@@ -4558,9 +4701,14 @@ Terima kasih atas kerjasama tuan/puan.`
             window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
-        document.getElementById('wa-clinic-select').addEventListener('change', function (e) {
+        document.getElementById('wa-clinic-pills').addEventListener('click', function (e) {
+            const btn = e.target.closest('.wa-clinic-btn');
+            if (!btn) return;
+            const nextClinic = btn.dataset.clinic;
+            if (!nextClinic || nextClinic === waCurrentClinic) return;
             waEditedMessages[waCurrentClinic] = document.getElementById('wa-message-text').value;
-            waCurrentClinic = e.target.value;
+            waCurrentClinic = nextClinic;
+            setActiveWaClinicButton(waCurrentClinic);
             document.getElementById('wa-message-text').value = waEditedMessages[waCurrentClinic] || '';
         });
 
